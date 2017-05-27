@@ -1,3 +1,10 @@
+OAuth 2 is the industry-standard protocol for authorization. OAuth defines four roles:
+
+**Resource Owner:** User  
+**Client:** Application  
+**Resource Server:** Steemd  
+**Authorization Server:** SteemConnect  
+
 ### Implicit grant flow
 
 The implicit grant flow basically works as follows: the user is asked to authorize the application, then the authorization server passes the access token back to the application. The implicit grant type is used for mobile apps and web applications where the client secret confidentiality is not guaranteed. This flow does not authenticate the identity of the application, and relies on the redirect URI to serve this purpose.
