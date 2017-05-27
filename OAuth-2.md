@@ -1,0 +1,96 @@
+### Implicit grant flow
+
+The implicit grant flow basically works as follows: the user is asked to authorize the application, then the authorization server passes the access token back to the application. The implicit grant type is used for mobile apps and web applications where the client secret confidentiality is not guaranteed. This flow does not authenticate the identity of the application, and relies on the redirect URI to serve this purpose.
+
+#### Step 1: Implicit authorization link
+
+With the implicit grant type, the user is presented with an authorization link, that requests a token from the API. This link looks like this:
+
+```
+https://v2.steemconnect.com/oauth2/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=vote,comment
+```
+
+#### Step 2: User authorizes application
+
+When the user clicks the link, they must first log in to the service, to authenticate their identity (unless they are already logged in). Then they will be prompted by the service to authorize the application to post on their behalf.
+
+#### Step 3: Application receives access token
+
+If the user clicks authorize the application, the service redirects the user to the application redirect URI, which was specified during the client registration, along with an access token. The redirect would look something like this (assuming the application is "example.com"):
+```
+https://example.com/callback?access_token=ACCESS_TOKEN&expires_in=36000
+```
+
+### Scopes
+
+Scopes provide access to certain operation. The application service should only request scopes it requires.
+
+| Name | Description |
+| :--- | :--- |
+| vote | Upvote, downvote or unvote a post or comment |
+| comment | Publish or edit a post or a comment |
+| comment_delete | Delete a post or a comment |
+| comment_options | Add options for a post or comment | 
+| custom_json | Follow, unfollow, ignore, reblog or any `custom_json` operation |
+| claim_reward_balance | Claim reward for user |
+
+### Access Token Usage
+
+Once the application has an access token, it may use the token to access the user's account or broadcast posting operation via the API, limited to the scope of access, until the token expires or is revoked.
+
+Here is an example of an API request, using `curl`. Note that it includes the access token:
+
+```
+curl -H "Authorization: ACCESS_TOKEN" https://v2.steemconnect.com/api/me
+```
+
+#### Broadcast a transaction
+
+Here is an example POST request, using access token to broadcast a vote for user:
+```
+POST https://v2.steemconnect.com/api/broadcast
+  Authorization: ACCESS_TOKEN
+  Content-Type: application/json
+  Accept: application/json
+  Body: {
+    "operations": [
+      ["vote", {
+        "voter": "guest123",
+        "author": "thisisbenbrick",
+        "permlink": "steemsongs-com-update-1",
+        "weight": 10000
+      }]
+    ]
+  }
+```
+Response:
+```
+{
+  "errors": null,
+  "result": {
+    "ref_block_num": 32098,
+    "ref_block_prefix": 793145245,
+    "expiration": "2017-05-27T05:49:36",
+    "operations": [
+      ["vote", {
+        "voter": "guest123",
+        "author": "thisisbenbrick",
+        "permlink": "steemsongs-com-update-1",
+        "weight": 10000
+      }]
+    ],
+    "extensions": [],
+    "signatures":
+ ["205eeb64618343f0f3965a7292dde5a1be00defc31f1df8d103f0c8e8abcd36ff139c2db032549a0969f9abcd7aaffb4d69b8d67ef9d6d386572998c8b778f6f9e"]
+  }
+}
+```
+
+## API Rate Limits
+
+There are two major types of rate limits that can be encountered by the application service, per user rate limit and per application rate limit.
+
+| Type | Limit |
+| :--- | :--- |
+| Per user | TBD |
+| Per application | TBD |
