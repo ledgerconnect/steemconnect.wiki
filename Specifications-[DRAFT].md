@@ -1,0 +1,131 @@
+## Overview 
+
+As described in the [Steemit 2017 Roadmap](https://steem.io/2017roadmap.pdf):
+
+> Steem Login and Signing Service for Third-Party Applications
+> 
+> Third-party applications that wish to integrate with the Steem Blockchain can do so easily via
+existing tools. Accessing and displaying data from the blockchain is straightforward and will
+become even simpler as more of our developer-specific features ship.
+> 
+> However, applications that wish to permit users to take actions and publish data into the
+blockchain face challenges surrounding the private and safe handling of users’ cryptographic
+keys. Handling such high-value cryptographic key material is risky, error-prone, and exposes
+users to potential fraud should a third-party site suffer from a vulnerability or breach (as has
+occurred many, many times with other cryptocurrency applications). Each site that wishes to
+permit users to log in to that site with their Steem Login, post content, vote, or send
+payments should not have to re-solve these same troublesome problems.
+> 
+> We intend to build a special application known as a “signing service”, easily integrated by
+third-party sites, whereby such sites can request the performance of a specific action by a
+given user. Users will be able to pre-configure such access on a per-third-party-site basis, with
+the signing service remembering their preferences. Sites requesting new access will cause a
+user to be prompted with a confirmation, containing a clear and unambiguous indication of
+the action to be performed on their behalf. This special application will be operated and
+secured by Steemit in accordance with the highest levels of security and prudence. Users will
+be discouraged from providing their keys to third-party sites, though ultimately nothing
+technically prohibits them from directly using any site they wish (should they choose to
+eschew our protections).
+> 
+> Use of the signing service by third-party sites that are discovered to be fraudulent or
+breached will be temporarily or permanently suspended by Steemit, Inc, protecting users
+from attack without their intervention.
+> 
+> Care will be taken to ensure that Steemit, Inc never has the power to unilaterally act on an
+account’s behalf, preventing us from being in any custodial position over end-user STEEM,
+Steem Dollars, or Steem Power.
+
+## Pages
+
+#### Home
+  - Landing page
+
+#### Auth
+  - `/login` Login
+  - `/signup` Signup
+
+#### Dashboard
+  - `/dashboard` Last operations broadcasted by application
+
+#### User
+  - `/profile` Edit profile
+  - `/permissions` Edit permissions
+
+#### Applications
+  - `/apps` Explore applications
+  - `/apps/@:clientId` See details of a specific application
+  - `/apps/authorized` Authorized applications
+  - `/revoke/@:clientId` Revoke an application
+  - Revoke a token(s)
+  - Report an application
+ 
+#### Developers
+  - `/apps/create` Create an application 
+  - `/apps/@:clientId/edit` Edit an application
+  - `/apps/@:clientId/stats` Statistics about the application usage
+
+#### Docs
+  - `/docs/oauth2` OAuth 2
+  - `/docs/libraries` Libraries
+
+#### Admin
+  - Disable or enable an application
+
+#### OAuth2
+  - `/oauth2/authorize` Authorize an application
+
+#### Sign
+  - `/sign/:operation` Sign any operation in browser
+
+## API
+
+#### OAuth2
+  - `/api/oauth2/token` Create a token
+  - `/api/oauth2/token/revoke` Revoke a token
+
+#### Sc2 API
+  - `/api/me` Retrieve user identity
+  - `/api/broadcast` Broadcast posting operation
+
+## Database schema
+
+#### Applications details
+Application settings are saved off-chain.
+
+```
+apps:
+  - client_id
+  - secret
+  - owner
+  - redirect_uris
+  - name
+  - description
+  - icon
+  - website
+  - disabled
+  - created_at
+  - updated_at
+```
+
+#### Active access tokens
+If an application use an access token that is not present on this table, the token will be considered as invalid. This verification allow the user or administrators to revoke token(s).
+
+```
+tokens:
+  - client_id
+  - user
+  - token
+  - created_at
+```
+
+#### Broadcast history
+All transactions broadcasted by the authorization server are recorded. This allow the authorization server to calculate rate limit for the API and also provide users the details of operations.
+```
+broadcast_history:
+  - client_id
+  - user
+  - token
+  - operations
+  - tx_id
+  - created_at
+```
