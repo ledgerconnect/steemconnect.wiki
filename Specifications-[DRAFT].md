@@ -1,5 +1,3 @@
-## Overview 
-
 As described in the [Steemit 2017 Roadmap](https://steem.io/2017roadmap.pdf):
 
 > Steem Login and Signing Service for Third-Party Applications
@@ -34,6 +32,18 @@ from attack without their intervention.
 > Care will be taken to ensure that Steemit, Inc never has the power to unilaterally act on an
 account’s behalf, preventing us from being in any custodial position over end-user STEEM,
 Steem Dollars, or Steem Power.
+
+## Overview
+
+On the current version of SteemConnect, when user login, his private posting WIF is stored encrypted in his cookies. User authorize application, then the application send requests to SteemConnect API for broadcast posting operations. These requests can only be sent from the user browser because it contain the WIF required to create a signature. When user logout, the cookie is deleted.
+
+This flow is working but has some limitations:
+
+Applications cannot use SteemConnect from server side. This make some use not possible like scheduled posts or bots.
+SteemConnect server require user posting WIF for sign an operation. If the server is corrupted, the hacker could potentially see posting WIF of users when they are sending request to the API.
+SteemConnect 2 (or Sc2) intent to give more security for users and flexibility for applications with a completely new flow.
+
+To setup an application on Sc2, the developer create or designate a Steem account. This account is known as proxy account. User authorize the application by granting the proxy account his posting authority. The operation for grant posting authority is broadcasted on user browser using his active or owner WIF. The proxy account must authorize Sc2 master account to post on his behalf. Using 2 levels delegated posting authority, master account can post for the proxy account which can post for user.
 
 ## Pages
 
