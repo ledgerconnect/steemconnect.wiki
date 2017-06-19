@@ -2,8 +2,8 @@ SteemConnect will give ability for third party apps to create a Steem account fo
 
 - User visits example.com and clicks sign up
 - Example.com verify user phone and email at their wish.
-- Example.com server generate a signup link for user with SteemConnect API and their application secret.
-- Sign link redirect user to steemconnect.com
+- Example.com server generate a signup link with SteemConnect API and their application secret.
+- User is redirected to steemconnect.com through the signup link
 - User provides account name
 - On next step steemconnect.com generates 12 words brain key and asks user to store it somewhere off-line
 - On next page steemconnect.com asks user to confirm his 12 words brain key
