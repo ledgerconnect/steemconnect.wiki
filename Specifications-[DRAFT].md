@@ -136,7 +136,8 @@ broadcast_history:
   - client_id
   - user
   - token
-  - operations
+  - operation_type
+  - operation_payload
   - tx_id
   - created_at
 ```
