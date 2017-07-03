@@ -78,6 +78,7 @@ To setup an application on Sc2, the developer create or designate a Steem accoun
 #### Docs
   - `/docs/oauth2` OAuth 2
   - `/docs/libraries` Libraries
+  - `/security`
 
 #### Admin
   - Disable or enable an application
