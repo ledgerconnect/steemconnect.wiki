@@ -86,8 +86,9 @@ To setup an application on Sc2, the developer create or designate a Steem accoun
 #### OAuth2
   - `/oauth2/authorize` Authorize an application
 
-#### Sign
+#### Hot signing
   - `/sign/:operation` Sign any operation in browser
+  - `/sign/txs` Multiple operation signing
 
 ## API
 
