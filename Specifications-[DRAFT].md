@@ -49,7 +49,8 @@ To setup an application on Sc2, the developer create or designate a Steem accoun
 ## Pages
 
 #### Home
-  - Landing page
+  - Landing page user
+  - Landing page developer
 
 #### Auth
   - `/login` Login
