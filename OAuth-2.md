@@ -34,6 +34,8 @@ Scopes provide access to certain operation. The application service should only 
 
 | Name | Description |
 | :--- | :--- |
+| login | Verify Steem identity |
+| offline | Allow long-lived token |
 | vote | Upvote, downvote or unvote a post or comment |
 | comment | Publish or edit a post or a comment |
 | comment_delete | Delete a post or a comment |
