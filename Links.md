@@ -1,5 +1,3 @@
-# Links
-
 Homepage: https://v2.steemconnect.com/  
 Create hot signing link: https://v2.steemconnect.com/sign  
 Logout?: https://v2.steemconnect.com/dashboard  
