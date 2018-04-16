@@ -7,3 +7,6 @@ Most people who will be implementing OAuth2 will want to find and utilize a libr
 | [SteemConnect SDK](https://github.com/steemit/steemconnect-sdk) | JavaScript / Node.js | @busy.org |
 | [Sc2 SDK PHP](https://github.com/hernandev/sc2-sdk-php) | PHP | @hernandev |
 | [Social Auth SteemConnect](https://pypi.python.org/pypi/social-auth-steemconnect/0.0.2) | Python | @noisy |
+| [omniauth-steemconnect](https://rubygems.org/gems/omniauth-steemconnect/versions/0.1.0) | Ruby on Rails | @jlebrijo |
+
+
