@@ -45,7 +45,7 @@ Scopes provide access to certain operation. The application service should only 
 | offline | Allow long-lived token |
 | vote | Upvote, downvote or unvote a post or comment |
 | comment | Publish or edit a post or a comment |
-| comment_delete | Delete a post or a comment |
+| delete_comment | Delete a post or a comment |
 | comment_options | Add options for a post or comment | 
 | custom_json | Follow, unfollow, ignore, reblog or any `custom_json` operation |
 | claim_reward_balance | Claim reward for user |
