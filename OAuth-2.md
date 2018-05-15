@@ -14,7 +14,7 @@ The implicit grant flow basically works as follows: the user is asked to authori
 With the implicit grant type, the user is presented with an authorization link, that requests a token from the API. This link looks like this:
 
 ```
-https://v2.steemconnect.com/oauth2/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=vote,comment
+https://steemconnect.com/oauth2/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=vote,comment
 ```
 
 #### Step 2: User authorizes application
@@ -57,14 +57,14 @@ Once the application has an access token, it may use the token to access the use
 Here is an example of an API request, using `curl`. Note that it includes the access token:
 
 ```
-curl -H "Authorization: ACCESS_TOKEN" https://v2.steemconnect.com/api/me
+curl -H "Authorization: ACCESS_TOKEN" https://steemconnect.com/api/me
 ```
 
 #### Broadcast a transaction
 
 Here is an example POST request, using access token to broadcast a vote for user:
 ```
-POST https://v2.steemconnect.com/api/broadcast
+POST https://steemconnect.com/api/broadcast
   Authorization: ACCESS_TOKEN
   Content-Type: application/json
   Accept: application/json
