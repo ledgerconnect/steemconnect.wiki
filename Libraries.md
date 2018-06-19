@@ -11,5 +11,4 @@ Most people who will be implementing OAuth2 will want to find and utilize a libr
 | [steemconnect-python-client](https://github.com/emre/steemconnect-python-client) | Python | [@emrebeyler](https://steemit.com/@emrebeyler) |
 | [omniauth-steemconnect](https://rubygems.org/gems/omniauth-steemconnect/versions/0.1.0) | Ruby on Rails | [@jlebrijo](https://steemit.com/@jlebrijo) |
 | [SwiftyConnect](https://github.com/caspernikus/SwiftyConnect) | Swift | [@moonrise](https://steemit.com/@moonrise) |
-
-
+| [SteemConnect4j](https://github.com/hapramp/steemconnect4j) | Java | [@hapramp](https://steemit.com/@hapramp) |
