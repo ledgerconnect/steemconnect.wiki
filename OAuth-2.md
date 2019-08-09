@@ -32,7 +32,7 @@ https://example.com/callback?access_token=ACCESS_TOKEN&expires_in=36000
 
 For get offline permission you need to use the code authorization flow and add scope "offline" along with the other permission you need. You would send your user to a page like this: `https://steemconnect.com/oauth2/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&response_type=code&scope=offline,comment,vote,comment_option,custom_json`
 You will then receive a code which can be used to get a `refresh_token`. Refresh token dont expire and you can create `access_token` anytime with it.
-With the code you will need to send request to SteemConnect API at `https://steemconnect.com/api/oauth2/token?code=THE_CODE_YOU_GOT&client_secret=YOUR_APP_SECRET`
+With the code you will need to send request to SteemConnect API at `https://api.steemconnect.com/api/oauth2/token?code=THE_CODE_YOU_GOT&client_secret=YOUR_APP_SECRET`
 This request must be made from your server, don't make your app secret public. Also its recommended to send code and secret inside body of a POST request, instead of GET request with url param.
 
 ### Scopes
@@ -57,14 +57,14 @@ Once the application has an access token, it may use the token to access the use
 Here is an example of an API request, using `curl`. Note that it includes the access token:
 
 ```
-curl -H "Authorization: ACCESS_TOKEN" https://steemconnect.com/api/me
+curl -H "Authorization: ACCESS_TOKEN" https://api.steemconnect.com/api/me
 ```
 
 #### Broadcast a transaction
 
 Here is an example POST request, using access token to broadcast a vote for user:
 ```
-POST https://steemconnect.com/api/broadcast
+POST https://api.steemconnect.com/api/broadcast
   Authorization: ACCESS_TOKEN
   Content-Type: application/json
   Accept: application/json
