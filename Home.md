@@ -1,1 +1,1 @@
-Welcome to the sc2 wiki!
+Welcome to the steemconnect wiki!
