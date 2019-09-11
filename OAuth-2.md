@@ -101,12 +101,3 @@ Response:
   }
 }
 ```
-
-## API Rate Limits
-
-There are two major types of rate limits that can be encountered by the application service, per user rate limit and per application rate limit.
-
-| Type | Limit |
-| :--- | :--- |
-| Per user | TBD |
-| Per application | TBD |
